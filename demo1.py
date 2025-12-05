@@ -181,9 +181,9 @@ volcengine_chat_model = volcEngineChat(
     model_name="doubao-seed-1-6-flash-250615",
     temperature=0.7,
 )
-# ==================== 2. 初始化自定义 LLM ====================
+# ==================== 2. 初始化自定义 LLM [Prompt + LLM]====================
 llm_chain = LLMChain(llm=volcengine_chat_model, prompt=prompt)
-# ==================== 3. 构建 ReAct Agent ====================
+# ==================== 3. 构建 ReAct Agent [决定要干什么]===================
 agent = LLMSingleActionAgent(
     llm_chain=llm_chain, 
     output_parser=output_parser,
@@ -194,15 +194,16 @@ agent = LLMSingleActionAgent(
 memory = ConversationBufferMemory(
     memory_key="chat_history", 
     return_messages=False)
-# ==================== 4. 构建 AgentExecutor，形成可执行的智能体 ====================
+# ==================== 4. 构建 AgentExecutor，形成可执行的智能体 [调用工具、使用记忆等]====================
 agent_executor = AgentExecutor(agent=agent, tools=tools,memory=memory, verbose=True)
 if __name__ == "__main__":
     questions = [
             # "请帮我计算 128 和 256 的和",
             # "请你充当稿件审核师，帮我看看'''号里的内容有没有错别字，如果有的话帮我纠正下。'''今天班级里的学生和老实要去哪里玩'''",
             # "前面对话中找出了错别字，请帮我修正这句话并给出",
-        "请获取图片 img/1.jpg 的尺寸",
-            "请用AI描述下这张图片"
+            # "请获取图片 img/1.jpg 的尺寸",
+            "请用AI描述下这张图片",
+            
         ]
 
     for q in questions:
